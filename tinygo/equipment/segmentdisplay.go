@@ -13,8 +13,8 @@ func NewSegmentDisplayDefault() SegmentDisplay {
 func NewSegmentDisplay(sdapin, sclpin machine.Pin, address uint16) (sd SegmentDisplay) {
 	i2c := machine.I2C0
 	err := i2c.Configure(machine.I2CConfig{
-		SCL: machine.GP5,
-		SDA: machine.GP4,
+		SCL: sclpin,
+		SDA: sdapin,
 	})
 	if err != nil {
 		println("could not configure I2C:", err.Error())
@@ -85,7 +85,6 @@ func (sd *SegmentDisplay) Configure() {
 func (sd *SegmentDisplay) DisplayMessage(message string, offset int) {
 	// Map characters to the corresponding data, assuming simple ASCII-to-segment mapping
 	var data []byte
-	message = strings.Join([]string{message[len(message)-offset:], message[:offset]}, "")
 	message = strings.ToUpper(message)
 	for pos, char := range message {
 		if char == '.' {
@@ -104,8 +103,12 @@ func (sd *SegmentDisplay) DisplayMessage(message string, offset int) {
 		data = append(data, value)
 		data = append(data, 0) // No clue why this is necessary
 	}
-	data = append(data[:], make([]byte, 16)[:]...)[:16]                // 16 instead of 8 because of those zeros in the for loop
-	sd.SendData(append([]byte{(0x00 + byte(offset)) % 0x10}, data...)) // 0x00 is the starting register address
+	if len(data) < 16 {
+		data = append(data[:], make([]byte, 16)[:]...)[:16]
+	}
+	dataOffset := (2 * offset) % len(data)
+	data = append(data[dataOffset:], data[:dataOffset]...)[:16] // 16 instead of 8 because of those zeros in the for loop
+	sd.SendData(append([]byte{0x00}, data...))                  // 0x00 is the starting register address
 }
 
 func (sd *SegmentDisplay) Flash() {
