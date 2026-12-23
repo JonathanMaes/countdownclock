@@ -96,7 +96,7 @@ func (sd *SegmentDisplay) DisplayMessage(message string, offset int) {
 		}
 		value := CharMap[char] // Default 0, so blank if unknown
 		if pos < len(message)-1 {
-			if message[pos+1] == '.' && char != '.' {
+			if message[pos+1] == '.' && char != '.' && char != '!' {
 				value |= 0b10000000 // Decimal point (add to characters as needed)
 			}
 		}
@@ -122,6 +122,7 @@ func (sd *SegmentDisplay) SetFlash(state bool) {
 }
 
 // Segment order: dot, center, top left, bottom left, bottom, bottom right, top right, top
+// Does not support B, K, M, Q, R, V, W, X
 var CharMap = map[rune]byte{
 	'A':  0b01110111,
 	'C':  0b00111001,
@@ -139,6 +140,7 @@ var CharMap = map[rune]byte{
 	'S':  0b01101101,
 	'T':  0b01111000,
 	'U':  0b00111110,
+	'Y':  0b01101110,
 	'Z':  0b01011011,
 	'0':  0b00111111,
 	'1':  0b00000110,
@@ -156,4 +158,5 @@ var CharMap = map[rune]byte{
 	')':  0b01001100,
 	'\'': 0b00100000,
 	'"':  0b00100010,
-	'.':  0b10000000}
+	'.':  0b10000000,
+	'!':  0b10000010}
