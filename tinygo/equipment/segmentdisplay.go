@@ -66,7 +66,9 @@ func (sd *SegmentDisplay) GetBlink() int {
 }
 
 func (sd *SegmentDisplay) SendData(data []byte) {
-	sd.i2c.Tx(sd.address, data, nil)
+	if err := sd.i2c.Tx(sd.address, data, nil); err != nil {
+		println("I2C Tx failed at address", sd.address, ":", err.Error())
+	}
 }
 
 func (sd *SegmentDisplay) Configure() {
