@@ -1,0 +1,14 @@
+github.com/hybridgroup/tls13 v0.0.0-20261116172848-dbb5796ef7c9 h1:jyYUAEUBVFHOogSMdM7xenc2lOXP7ywjAVB4IPLh2Kc=
+github.com/hybridgroup/tls13 v0.0.0-20261116172848-dbb5796ef7c9/go.mod h1:FEmQruKaOzMPzQdB51PhZ1qFWa3KIyrSzsDH3dNuLDk=
+github.com/soypat/cyw43439 v0.2.0 h1:xG85waKoeFgwToHMdExVPMZdITNdbdO9gUuDZk3WrHs=
+github.com/soypat/cyw43439 v0.2.0/go.mod h1:PXS9E4wJ2f3BK3Vqf//gw1tE2kipMlNuubNm5au5RGc=
+github.com/soypat/lcrypto v0.0.0-20261113123326-ff541f06137f h1:h3U/ZCUGHP27iBelZApETjDS+p4eJMcbnbfLH5RENMU=
+github.com/soypat/lcrypto v0.0.0-20261113123326-ff541f06137f/go.mod h1:6PDwW2aJ6WPo3gr7UQEMCoIHiPj92Zn+9beCJL1jn/k=
+github.com/soypat/lneto v0.4.1-0.20261111162121-94d0932e7b53 h1:g+47gTH6v/zh7/sWEXN+HKn4Wa7vQ6Acp7Ih6BN5Ioo=
+github.com/soypat/lneto v0.4.1-0.20261111162121-94d0932e7b53/go.mod h1:Be5PjwoYukvHFiUXxpYi8+ppH2F/gw/vjGBvFdv+Ti8=
+github.com/soypat/seqs v0.0.0-20250124201400-0d65bc7c1710 h1:Y9fBuiR/urFY/m76+SAZTxk2xAOS2n85f+H1CugajeA=
+github.com/soypat/seqs v0.0.0-20250124201400-0d65bc7c1710/go.mod h1:oCVCNGCHMKoBj97Zp9znLbQ1nHxpkmOY9X+UAGzOxc8=
+github.com/tinygo-org/pio v0.2.0 h1:vo3xa6xDZ2rVtxrks/KcTZHF3qq4lyWOntvEvl2pOhU=
+github.com/tinygo-org/pio v0.2.0/go.mod h1:LU7Dw00NJ+N86QkeTGjMLNkYcEYMor6wTDpTCu0EaH8=
+golang.org/x/exp v0.0.0-20240808152545-0cdaa3abc0fa h1:ELnwvuAXPNtPk1TJRuGkI9fDTwym6AYBu0qzT8AcHdI=
+golang.org/x/exp v0.0.0-20240808152545-0cdaa3abc0fa/go.mod h1:akd2r19cwCdwSwWeIdzYQGa/EZZyqcOdwWiwj5L5eKQ=
