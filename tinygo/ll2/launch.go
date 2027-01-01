@@ -96,5 +96,5 @@ type Status struct { // Ignore description property
 
 type Country struct {
 	Alpha2Code string
-	Priority   int // Higher = more certain that this is the correct country to associate with this launch
+	Priority   int // Lower = more certain that this is the correct country to associate with this launch
 }

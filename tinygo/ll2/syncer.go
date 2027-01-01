@@ -163,7 +163,7 @@ func (ll *LL2Sync) UpdateLaunchData(decoder *json.Decoder) error {
 				launches = append(launches, Launch{})
 			}
 		}
-		l := &launches[len(launches)-1]
+		l := &launches[i]
 		subpath := el.Path[d:]
 		switch len(subpath) {
 		case 1:
@@ -222,20 +222,9 @@ func (ll *LL2Sync) UpdateLaunchData(decoder *json.Decoder) error {
 
 		// Country codes are found in many places throughout the JSON.
 		// Set country in increasing order of appropriateness:
-		if slices.Contains(subpath, "country") {
-			priorities := [][]any{ // First has highest priority
-				{"rocket", "configuration", "manufacturer", "country", 0, "alpha_2_code"},
-				{"launch_service_provider", "country", 0, "alpha_2_code"},
-				{"mission", "agencies", 0, "country", 0, "alpha_2_code"},
-				{"pad", "country", "alpha_2_code"},
-				{"pad", "agencies", 0, "country", 0, "alpha_2_code"}}[l.Country.Priority:]
-			for i, priority := range priorities {
-				if slices.Equal(subpath, priority) {
-					l.Country.Alpha2Code = el.Value.(string)
-					l.Country.Priority += len(priorities) - i
-					break
-				}
-			}
+		if priority, ok := countryPriority(subpath); ok && (l.Country.Alpha2Code == "" || priority < l.Country.Priority) {
+			l.Country.Alpha2Code = el.Value.(string)
+			l.Country.Priority = priority
 		}
 	}
 
@@ -265,6 +254,38 @@ func (ll *LL2Sync) UpdateLaunchData(decoder *json.Decoder) error {
 
 	ll.LastRequestTime = util.UnixNow() // Just to be safe, because UpdateLaunchdata can take a while to run
 	return nil
+}
+
+func countryPriority(path []any) (int, bool) {
+	if len(path) == 6 &&
+		path[0] == "rocket" && path[1] == "configuration" &&
+		path[2] == "manufacturer" && path[3] == "country" &&
+		path[4] == 0 && path[5] == "alpha_2_code" {
+		return 0, true
+	}
+	if len(path) == 3 &&
+		path[0] == "launch_service_provider" && path[1] == "country" &&
+		path[2] == "alpha_2_code" {
+		return 1, true
+	}
+	if len(path) == 6 &&
+		path[0] == "mission" && path[1] == "agencies" &&
+		path[2] == 0 && path[3] == "country" &&
+		path[4] == 0 && path[5] == "alpha_2_code" {
+		return 2, true
+	}
+	if len(path) == 3 &&
+		path[0] == "pad" && path[1] == "country" &&
+		path[2] == "alpha_2_code" {
+		return 3, true
+	}
+	if len(path) == 6 &&
+		path[0] == "pad" && path[1] == "agencies" &&
+		path[2] == 0 && path[3] == "country" &&
+		path[4] == 0 && path[5] == "alpha_2_code" {
+		return 4, true
+	}
+	return 0, false
 }
 
 func CheckField(path, subpath []any) bool {
