@@ -18,7 +18,7 @@ func UnixToISO8601(unix int64) string {
 }
 
 func ISO8601ToUnix(iso string) (int64, error) {
-	if iso[19] != 'Z' {
+	if len(iso) != 20 || iso[19] != 'Z' {
 		return 0, errors.New("must receive ISO8601 time in UTC")
 	}
 	year, err1 := strconv.Atoi(iso[0:4])
