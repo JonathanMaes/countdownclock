@@ -7,6 +7,10 @@ import (
 	"time"
 )
 
+func UnixNow() int64 {
+	return time.Now().UTC().Unix()
+}
+
 func UnixToISO8601(unix int64) string {
 	t := time.Unix(unix, 0).UTC()
 	return fmt.Sprintf("%d-%02d-%02dT%02d:%02d:%02dZ",
